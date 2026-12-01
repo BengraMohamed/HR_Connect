@@ -1,6 +1,3 @@
-//EmployeeDAO (الواجهة / Interface): قائمة بما يجب فعله، دون كيفية فعله.
-
-//DAO اختصار Data Access Object، أي «كائن الوصول إلى البيانات».
 package com.example.HR.Connect.DAO;
 
 import com.example.HR.Connect.models.Employee;
@@ -9,17 +6,15 @@ import java.util.List;
 
 public interface EmployeeDAO {
 
-    void insertRow(String name, String address, String phoneNumber);
+    int insert(Employee employee);          // يرجع الرقم الجديد
 
-    List<Employee> readData();
+    List<Employee> findAll();
 
-    Employee searchById(int id);
+    Employee findById(int id);
 
     List<Employee> searchByName(String name);
 
-    boolean updateNameById(int id, String newName);
+    boolean update(int id, Employee employee);
 
-    boolean deleteRowById(int id);
+    boolean deleteById(int id);
 }
-
-

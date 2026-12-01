@@ -31,9 +31,9 @@ public class DatabaseConnection {
         Properties prop = new Properties();
 
 
-        try (InputStream in = DatabaseConnection.class.getResourceAsStream("/com/example/HR/Connect/config/db.properties")) {
+        try (InputStream in = DatabaseConnection.class.getResourceAsStream("/config/db.properties")) {
             if (in == null) {
-                throw new DataAccessException("com/example/HR/Connect/config/db.properties not found");
+                throw new DataAccessException("config/db.properties not found");
             }
             prop.load(in);
 

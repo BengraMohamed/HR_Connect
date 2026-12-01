@@ -21,20 +21,13 @@ public class EmployeeController {
         this.service = service;
     }
 
-
-    // POST /api/employees
-    @PostMapping
-    public ResponseEntity<String> add(@RequestBody EmployeeRequest req) {
-        service.addEmployee(req.getName(), req.getAddress(), req.getPhoneNumber());
-        return ResponseEntity.status(HttpStatus.CREATED).body("Employee added.");
-    }
-    //  GET /api/employees
+    // GET /api/employees
     @GetMapping
     public List<Employee> getAll() {
         return service.getAllEmployees();
     }
 
-    //  GET /api/employees/5
+    // GET /api/employees/5
     @GetMapping("/{id}")
     public ResponseEntity<Employee> getById(@PathVariable int id) {
         Employee emp = service.getEmployeeById(id);
@@ -42,19 +35,27 @@ public class EmployeeController {
         return ResponseEntity.ok(emp);
     }
 
-    //  GET /api/employees/search?name=Ahmed
+    // GET /api/employees/search?name=Ahmed
     @GetMapping("/search")
     public List<Employee> searchByName(@RequestParam String name) {
         return service.searchEmployeeByName(name);
     }
 
-    //PUT /api/employees/5
+    // POST /api/employees
+    @PostMapping
+    public ResponseEntity<Employee> create(@RequestBody EmployeeRequest req) {
+        Employee created = service.createEmployee(req);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
+    }
+
+    // PUT /api/employees/5  (أرسل كل الحقول)
     @PutMapping("/{id}")
-    public ResponseEntity<String> updateName(@PathVariable int id,
-                                             @RequestBody EmployeeRequest req) {
-        boolean ok = service.updateEmployeeName(id, req.getName());
-        if (!ok) return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No employee with that id.");
-        return ResponseEntity.ok("Updated.");
+    public ResponseEntity<?> update(@PathVariable int id, @RequestBody EmployeeRequest req) {
+        Employee updated = service.updateEmployee(id, req);
+        if (updated == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No employee with that id.");
+        }
+        return ResponseEntity.ok(updated);
     }
 
     // DELETE /api/employees/5
@@ -65,13 +66,11 @@ public class EmployeeController {
         return ResponseEntity.ok("Deleted.");
     }
 
-    // error fach katkteb infos ghalta
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<Map<String, String>> badInput(IllegalArgumentException e) {
         return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
     }
 
-    //error dial database
     @ExceptionHandler(DataAccessException.class)
     public ResponseEntity<Map<String, String>> dbError(DataAccessException e) {
         return ResponseEntity.status(500).body(Map.of("error", "Database error: " + e.getMessage()));
