@@ -121,6 +121,7 @@ public class DepartmentDAOImpl implements DepartmentDAO {
     }
 
     // ⭐ DELETE
+    // ⭐ DELETE
     @Override
     public boolean deleteById(Long id) {
         String sql = "delete from " + TABLE + " where id = ?";
@@ -129,6 +130,10 @@ public class DepartmentDAOImpl implements DepartmentDAO {
             ps.setLong(1, id);
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
+            if ("23503".equals(e.getSQLState())) {
+                throw new IllegalArgumentException(
+                        "Cannot delete this department because it still has job positions. Delete them first.");
+            }
             throw new DataAccessException("Failed to delete department: " + e.getMessage(), e);
         }
     }
